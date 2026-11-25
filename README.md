@@ -12,8 +12,10 @@ curl -fsSL https://raw.githubusercontent.com/AdemBenAbdallah/astack/main/install
 ```
 
 This clones the repo to `~/Work/astack` (change it with `SKILLS_DIR=...`) and symlinks
-each skill into `~/.claude/skills`, plus `~/.agents/skills` and `~/.codex/skills` when those
-agents are installed. It also adds an `astack` command to `~/.local/bin`:
+each skill into `~/.claude/skills`, plus `~/.agents/skills`, `~/.codex/skills`,
+`~/.gemini/config/skills` (Antigravity / T3 Code), `~/.config/opencode/skills`,
+`~/.cursor/skills`, `~/.grok/skills`, and `~/.pi/agent/skills` when those agents are
+installed. It also adds an `astack` command to `~/.local/bin`:
 
 ```bash
 astack update   # pull every skill repo and relink (run this on other machines after a push)

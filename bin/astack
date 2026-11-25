@@ -26,7 +26,11 @@ repos() { # astack plus private repos that are cloned next to it
 }
 
 case "${1:-}" in
-  update) SKILLS_DIR="$DIR" exec bash "$DIR/install.sh" ;;
+  update)
+    GIT_TERMINAL_PROMPT=0 git -C "$DIR" pull --ff-only --quiet \
+      || echo "could not update $DIR (local changes or no access?), using what is there"
+    ASTACK_SYNCED=1 SKILLS_DIR="$DIR" exec bash "$DIR/install.sh"
+    ;;
   list)
     for link in "$HOME"/.claude/skills/*; do
       [ -L "$link" ] || continue
