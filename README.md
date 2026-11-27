@@ -41,6 +41,7 @@ npx skills add AdemBenAbdallah/astack --skill ask3
 |---|---|
 | [ask3](skills/ask3/SKILL.md) | `/ask3 <question>` sends one question to Fable 5.2, Opus 5.5 and Sonnet 5.5 in parallel, then gives a short verdict, a comparison table, and where they agree and differ. Needs [T3 Code](https://github.com/pingdotgg/t3code) (uses its `delegate_task` child agents). |
 | [demo-video](skills/demo-video/SKILL.md) | `/demo-video <feature>` records an MP4 demo of a feature in any running web app, with captions and highlighted clicks. Needs Node, Chrome/Chromium and ffmpeg. |
+| [better-ui](skills/better-ui/SKILL.md) | Runs by itself when you say you don't like a UI or ask to make it better. The agent fixes it from its own UX judgment and the project's existing style, shows 2-3 screenshot options when unsure, and stops after 2 check rounds. |
 | [bro](skills/bro/SKILL.md) | `/bro` restates the last reply in plain words, no jargon. From pstack. |
 | [expert](skills/expert/SKILL.md) | `/expert` rewrites your prompt so the task is done like a top expert would: deeper, not bigger. From pstack (`sharpen`). |
 | [breaks](skills/breaks/SKILL.md) | `/breaks` finds what a change could break outside the diff and proves the key safety fact by running real code. From pstack (`blast-radius`). |
