@@ -1,14 +1,14 @@
 ---
-name: ask3
-description: Send one question to three Claude models at once (Fable 5.2 medium, Opus 5.5 high, Sonnet 5.5 max) as T3 Code child agents, then show a short verdict first, a one-row-per-model table, and where they agree and differ. Use only when the user types /ask3.
+name: council
+description: Send one question to four models at once (Fable 5.2 medium, Opus 5.5 high, Sonnet 5.5 max, Gemini 4 Neon high) as T3 Code child agents, then show a short verdict first, a one-row-per-model table, and where they agree and differ. Use only when the user types /council.
 disable-model-invocation: true
 argument-hint: <your question>
 ---
 
-# ask3: one question, three models
+# council: one question, four models
 
-The user wants to see how three models answer the same question. Your job is to be a fair
-messenger, not a fourth answerer: send the same brief to all three, wait, then compare.
+The user wants to see how four models answer the same question. Your job is to be a fair
+messenger, not a fifth answerer: send the same brief to all four, wait, then compare.
 
 The question is: $ARGUMENTS
 
@@ -18,7 +18,7 @@ question, ask for one and stop.
 ## 1. Write ONE brief
 
 Children start with no history from this thread. Write a single self-contained brief that
-all three get word for word:
+all four get word for word:
 
 - The question, in the user's words. Fix nothing, rephrase nothing.
 - Context the question depends on: the working directory, file paths, earlier facts from
@@ -32,31 +32,33 @@ all three get word for word:
 Never tell a child that other models are answering too, and never name the other models.
 That keeps the answers independent.
 
-## 2. Start all three in ONE message
+## 2. Start all four in ONE message
 
-Call `orchestrator_capabilities` first if you have not in this thread. Then send three
+Call `orchestrator_capabilities` first if you have not in this thread. Then send four
 `delegate_task` calls in the same message so they run in parallel:
 
-| title | target.model | target.options |
-|---|---|---|
-| `ask3 · Fable 5.2 medium` | `claude-fable-5-2` | `{effort: "medium"}` |
-| `ask3 · Opus 5.5 high` | `claude-opus-5-5` | `{effort: "high"}` |
-| `ask3 · Sonnet 5.5 max` | `claude-sonnet-5-5` | `{effort: "max"}` |
+| title | target.providerInstanceId | target.model | target.options |
+|---|---|---|---|
+| `council · Fable 5.2 medium` | `claudeAgent` | `claude-fable-5-2` | `{effort: "medium"}` |
+| `council · Opus 5.5 high` | `claudeAgent` | `claude-opus-5-5` | `{effort: "high"}` |
+| `council · Sonnet 5.5 max` | `claudeAgent` | `claude-sonnet-5-5` | `{effort: "max"}` |
+| `council · Gemini 4 Neon high` | `antigravity` | `gemini-4-neon` | `{thought_level: "high"}` |
 
-For every call: `target.providerInstanceId: "claudeAgent"`, `role: "research"`,
-`mode: "async"`, `isolation: "shared"`, the same `task` text.
+For every call: `role: "research"`, `mode: "async"`, `isolation: "shared"`, the same `task`
+text.
 
-If a model or effort is missing from `orchestrator_capabilities`, say so and run the other
-two. Never swap in a different model on your own.
+If a provider, model or option is missing from `orchestrator_capabilities`, say so and run
+the others. Never swap in a different model on your own (for Gemini, not even the same
+model through another provider such as `opencode`).
 
 ## 3. Wait without polling
 
 Follow each task's `next`. Do not loop on `task_status`, `sleep` or Monitor; the harness
-wakes you when a child finishes. Tell the user in one line that the three are running.
+wakes you when a child finishes. Tell the user in one line that the four are running.
 
 If one child fails or times out, report that and compare the ones that answered.
 
-When a child finishes before the others, say nothing beyond one line ("Opus is done, two
+When a child finishes before the others, say nothing beyond one line ("Opus is done, three
 still running"). Do not summarise its answer yet.
 
 ## 4. Show the result: short, decision first
