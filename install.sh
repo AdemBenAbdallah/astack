@@ -97,7 +97,7 @@ main() {
     for skill in "${SKILLS[@]}"; do
       dest="$target/$(basename "$skill")"
       if [ -e "$dest" ] && [ ! -L "$dest" ]; then
-        backup="$HOME/.skills-backup/$(date +%s)/$(basename "$target")"
+        backup="$HOME/.skills-backup/$(date +%s)/${target#"$HOME"/}"
         mkdir -p "$backup" && mv "$dest" "$backup/"
         echo "  moved existing $dest to $backup"
       fi
